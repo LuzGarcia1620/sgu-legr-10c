@@ -14,20 +14,16 @@ pipeline {
         stage('Borrando imágenes antiguas') {
             steps {
                 script {
-                    echo 'Eliminando imágenes antiguas...'
-                    bat '''
-                        @echo off
-                        for /f "delims=" %%a in ('docker images -q client:1.0-sgu') do (
-                            echo Eliminando imagen de frontend %%a
-                            docker rmi -f %%a || echo Falló al eliminar %%a
-                        )
-                        for /f "delims=" %%a in ('docker images -q server:1.0-sgu') do (
-                            echo Eliminando imagen de backend %%a
-                            docker rmi -f %%a || echo Falló al eliminar %%a
-                        )
-                        exit /b 0
-                    '''
-                }
+            echo 'Eliminando imagenes antiguas...'
+            bat '''
+                @echo off
+                for /f "delims=" %%a in ('docker images -q sgu-legr-10c') do (
+                    echo Eliminando imagen %%a
+                    docker rmi -f %%a || echo Falló al eliminar %%a
+                )
+                exit /b 0
+            '''
+        }
             }
         }
 
@@ -54,7 +50,7 @@ pipeline {
             steps {
                 script {
                     echo 'Levantando servicios del proyecto SGU...'
-                    bat 'docker compose -p SGU-LEGR-10C up -d --build'
+                    bat 'docker compose -p sgu-legr-10c up -d --build'
                 }
             }
         }
