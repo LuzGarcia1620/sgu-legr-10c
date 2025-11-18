@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-
-const API = import.meta.env.VITE_API_URL || "http://localhost:8081/sgu-api";
+const ENV = import.meta.env;
+const API = `${ENV.VITE_API_PROTOCOL}://${ENV.VITE_API_HOST}:${ENV.VITE_API_PORT}${ENV.VITE_API_BASE}`;
 
 export default function App() {
   const [users, setUsers] = useState([]);
